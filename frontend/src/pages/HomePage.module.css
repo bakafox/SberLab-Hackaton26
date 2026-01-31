@@ -1,0 +1,18 @@
+.layout-wrap {
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    justify-content: center; margin: auto;
+}
+
+.projects-new {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    width: 280px; height: 240px;
+    margin: 12px; gap: 12px;
+    border: 2px dashed #999;
+    cursor: pointer;
+
+    &:hover {
+        color: lightseagreen;
+        border-color: lightseagreen;
+    }
+}

@@ -21,8 +21,8 @@ const RegisterForm: FC<{
     const editorApiKey = import.meta.env.VITE_TINYMCE_KEY
     const editorRef = useRef<any>(null)
 
-    // Formik с этой библотекой нормально не работает, я пытался его завести
-    // порядка пары часов и в итоге просто сдался. Классный йуай кит чо...
+    // Formik с этой библотекой нормально не работает!!! Я пытался
+    // его завести порядка пары часов, и в итоге просто сдался.
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [firstname, setFirstname] = useState<string>('')
@@ -30,7 +30,6 @@ const RegisterForm: FC<{
     const [lastname, setLastname] = useState<string>('')
     const [role, setRole] = useState<string>('')
 
-    // Весь этот грандиозный список должен получаться с бэкенда!
     const [interests, setInterests] = useState<Record<string, boolean>>({
         'JavaScript': false,
         'TypeScript': false,
@@ -38,11 +37,6 @@ const RegisterForm: FC<{
         'C++': false,
         'C#': false,
         'C': false,
-        'Vue': false,
-        'Angular': false,
-        'Svelte': false,
-        'React': false,
-        'Linux': false,
         'Machine Learning': false,
         'Virtual Reality': false,
         'Torch': false,
@@ -53,16 +47,6 @@ const RegisterForm: FC<{
         'PHP': false,
         'Rust': false,
         'Zig': false,
-        'Django': false,
-        'Java': false,
-        'Kotlin': false,
-        'Flutter': false,
-        'Swift': false,
-        'Unity3D': false,
-        'Dart': false,
-        'Ruby': false,
-        'Ruby on Rails': false,
-        'PowerShell': false,
     })
 
     return (

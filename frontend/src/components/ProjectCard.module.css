@@ -1,0 +1,58 @@
+.card-outer {
+    width: 280px; min-height: 240px;
+    display: flex; flex-direction: column;
+    margin: 12px;
+    cursor: pointer;
+
+    &:hover {
+        scale: 1.04;
+    }
+}
+
+.card-start, .card-end {
+    display: flex; flex-direction: column;
+    padding: 12px; gap: 4px;
+    box-shadow: 0 4px 16px #0003;
+
+    & > header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between; align-items: center;
+        color: #000a;
+
+        & > h2 {
+            margin: 8px 0;
+        }
+    }
+
+    & > small {
+        width: 100%;
+        line-break: anywhere;
+        color: #000a;
+    }
+
+    & > div {
+        line-height: 1.75;
+    }
+}
+
+.card-start {
+    min-height: 128px;
+    border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;
+
+    & > div {
+        display: flex;
+        gap: 4px;
+        width: 256px;
+    }
+
+    &:hover > div {
+        flex-wrap: wrap;
+    }
+}
+
+.card-end {
+    flex: 1;
+    border-top-left-radius: 0 !important; border-top-right-radius: 0 !important;
+    background-color: #eee;
+}

@@ -19,3 +19,8 @@ export interface ProjectPrivate {
     linkGL: string,
     linksEtc: string[],
 }
+
+export interface ProjectEditable extends Omit<
+    ProjectPublic,
+    'id' | 'ownerId' | 'requests' | 'activity' | 'isPendingReq'
+> {}

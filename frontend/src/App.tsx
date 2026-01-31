@@ -7,7 +7,7 @@ import { createGlobalStyle } from 'styled-components'
 import PanelLayout from './layouts/PanelLayout'
 
 const AuthPage = lazy(() => import('./pages/AuthPage'))
-// const HomePage = lazy(() => import('./pages/HomePage'))
+const HomePage = lazy(() => import('./pages/HomePage'))
 // const ProjectPage = lazy(() => import('./pages/ProjectPage'))
 // const RequestsPage = lazy(() => import('./pages/RequestsPage'))
 // const ExplorePage = lazy(() => import('./pages/ExplorePage'))
@@ -20,9 +20,9 @@ const App: FC = () => {
         <>
             <Theme />
             <Routes>
+                <Route path="auth" element={<AuthPage />} />
                 <Route path="/" element={<PanelLayout />}>
-                    <Route path="auth" element={<AuthPage />} />
-                    {/* <Route index element={<HomePage />} /> */}
+                    <Route index element={<HomePage />} />
                     {/* <Route path="project/:projectId" element={<ProjectPage />} /> */}
                     {/* <Route path="project/:projectId/requests" element={<RequestsPage />} /> */}
                     {/* <Route path="explore" element={<ExplorePage />} /> */}

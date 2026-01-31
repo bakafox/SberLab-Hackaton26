@@ -6,8 +6,8 @@ import { useState } from 'react'
 const LoginForm: FC<{
     onLogin: (ld: LoginData) => void,
 }> = ({ onLogin }) => {
-    // Formik с этой библотекой нормально не работает, я пытался его завести
-    // порядка пары часов и в итоге просто сдался. Классный йуай кит чо...
+    // Formik с этой библотекой нормально не работает!!! Я пытался
+    // его завести порядка пары часов, и в итоге просто сдался.
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
 
