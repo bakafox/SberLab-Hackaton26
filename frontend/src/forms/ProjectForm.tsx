@@ -31,6 +31,7 @@ export const ProjectForm: FC<Props> = ({
         }
     }, [initialProjectData])
 
+    // Весь этот грандиозный список должен получаться с бэкенда!
     const [interests, setInterests] = useState<Record<string, boolean>>({
         'JavaScript': false,
         'TypeScript': false,
@@ -38,6 +39,11 @@ export const ProjectForm: FC<Props> = ({
         'C++': false,
         'C#': false,
         'C': false,
+        'Vue': false,
+        'Angular': false,
+        'Svelte': false,
+        'React': false,
+        'Linux': false,
         'Machine Learning': false,
         'Virtual Reality': false,
         'Torch': false,
@@ -48,6 +54,16 @@ export const ProjectForm: FC<Props> = ({
         'PHP': false,
         'Rust': false,
         'Zig': false,
+        'Django': false,
+        'Java': false,
+        'Kotlin': false,
+        'Flutter': false,
+        'Swift': false,
+        'Unity 3D': false,
+        'Dart': false,
+        'Ruby': false,
+        'Ruby on Rails': false,
+        'PowerShell': false,
     })
 
     return (

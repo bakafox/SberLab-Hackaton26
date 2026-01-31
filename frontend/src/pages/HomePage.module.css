@@ -10,9 +10,9 @@
     margin: 12px; gap: 12px;
     border: 2px dashed #999;
     cursor: pointer;
+    transition: .2s;
 
     &:hover {
-        color: lightseagreen;
-        border-color: lightseagreen;
+        color: lightseagreen; border-color: lightseagreen;
     }
 }

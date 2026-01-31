@@ -21,10 +21,6 @@ const Layout: FC = () => {
             <main>
                 <Outlet />
             </main>
-
-            <footer>
-                А вот тут — footer!
-            </footer>
         </div>
     )
 }

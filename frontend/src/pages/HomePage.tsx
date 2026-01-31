@@ -1,5 +1,6 @@
+/* eslint-disable antfu/consistent-list-newline */
 import type { FC } from 'react'
-import type { ProjectEditable, ProjectPublic } from '@/types/projects'
+import type { ProjectEditable, ProjectFull } from '@/types/projects'
 import { IconPlusCircle } from '@salutejs/plasma-icons'
 import { Card, CardContent, ModalBase, PopupBaseProvider } from '@salutejs/plasma-web'
 import { useCallback, useMemo, useState } from 'react'
@@ -15,50 +16,59 @@ const HomePage: FC = () => {
     const [modalStatus, setModalStatus] = useState<ModalStatus>('none')
     const [modalProjectId, setModalProjectId] = useState<number>(0)
 
-    const [projects, setProjects] = useState<ProjectPublic[]>([
+    const [projects, setProjects] = useState<ProjectFull[]>([
         {
             id: 1,
-            ownerId: 15,
-            name: 'Alpha',
-            description: 'ddfgdfgsfdg',
+            name: 'Мой проект один',
+            description: '<p>ddfgdfgsfdg<p>',
             specsNeeded: ['TypeScript', 'Java', 'Kotlin', 'Linux', 'Ruby'],
-            activity: 0.15,
-            isForDiploma: false,
+            activityMap: [
+                0.7, 0.9, 0.3, 0.4, 0, 0, 0,
+                0.8, 0.6, 0.1, 0.5, 0.2, 0.1, 0,
+                0.3, 0.7, 0.9, 0.3, 0.6, 0, 0,
+                0.5, 0.2, 0.2, 0.6, 0.1, 0, 0,
+
+            ],
+            linkGL: '',
+            linkTG: 'https://t.me/dfsdfsdf',
+            linksEtc: [],
+            members: [1, 2, 3, 4],
             isArchived: false,
-            isPendingReq: false,
         },
         {
             id: 2,
-            ownerId: 72,
-            name: 'Beta',
-            description: 'ddfgdfgsfdg',
+            name: 'Ещё один проект мой',
+            description: '<p>ddfgdfgsfdg<p>',
             specsNeeded: ['Python'],
-            activity: 0.78,
-            isForDiploma: true,
+            activityMap: [
+                0.2, 0.1, 0.6, 0.3, 0.4, 0, 0,
+                0, 0.1, 0, 0.1, 0.6, 0.3, 0,
+                0.4, 0, 0.1, 0, 0.2, 0.6, 0,
+                0.3, 0, 0.4, 0.1, 0, 0.2, 0.1,
+            ],
+            linkGL: 'https://gitlab.com/blablabla',
+            linkTG: 'http://t.me/dfsdfsdf',
+            linksEtc: ['https://vk.com/multiprogramm'],
+            members: [
+                1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
             isArchived: false,
-            isPendingReq: false,
-        },
-        {
-            id: 3,
-            ownerId: 32,
-            name: 'Gamma',
-            description: 'euyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhg',
-            specsNeeded: ['Java', 'Machine Learning'],
-            activity: 0.41,
-            isForDiploma: false,
-            isArchived: false,
-            isPendingReq: false,
         },
         {
             id: 4,
-            ownerId: 32,
-            name: 'НуОченьДлинноеИмяБлаБлаБла',
+            name: 'ялялялялялялялялялялялялялялляляляляляляляляля',
             description: 'euyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhg',
             specsNeeded: ['Laravel', 'Zig', 'Rust', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Django', 'Linux'],
-            activity: 0.41,
-            isForDiploma: false,
+            activityMap: [
+                0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0,
+            ],
+            linkGL: 'https://gitlab.com/blablabla',
+            linkTG: 'http://t.me/dfsdfsdf',
+            linksEtc: ['google.com', 'yandex.ru', 'yahoo.com'],
+            members: [1, 2, 3, 4],
             isArchived: true,
-            isPendingReq: false,
         },
     ])
 
@@ -74,16 +84,17 @@ const HomePage: FC = () => {
     const handleCreate = useCallback((newData: ProjectEditable) => {
         // Здесь типа загрузка и получение НОВОГО ID
         // (по идее тут получаем как раз верный проект)
-        const newProject: ProjectPublic = {
+        const newProject: ProjectFull = {
             id: projects.length - 1,
-            activity: 0.4,
+            activityMap: [],
             name: newData.name,
             description: newData.description,
             isArchived: newData.isArchived,
-            isForDiploma: newData.isForDiploma,
             specsNeeded: newData.specsNeeded,
-            isPendingReq: false,
-            ownerId: 72,
+            linkGL: newData.linkGL,
+            linkTG: newData.linkTG,
+            linksEtc: newData.linksEtc,
+            members: [],
         }
 
         setProjects([...projects, newProject])
@@ -91,13 +102,15 @@ const HomePage: FC = () => {
 
     const handleEdit = useCallback((newData: ProjectEditable) => {
         // Здесь типа загрузка изменений
-        const newProject: ProjectPublic = {
+        const newProject: ProjectFull = {
             ...projects[modalProjectId],
             name: newData.name,
             description: newData.description,
             isArchived: newData.isArchived,
-            isForDiploma: newData.isForDiploma,
             specsNeeded: newData.specsNeeded,
+            linkGL: newData.linkGL,
+            linkTG: newData.linkTG,
+            linksEtc: newData.linksEtc,
         }
 
         setProjects(projects.map(p => p.id === modalProjectId ? newProject : p))
@@ -115,10 +128,14 @@ const HomePage: FC = () => {
             name: editableProject.name,
             description: editableProject.description,
             isArchived: editableProject.isArchived,
-            isForDiploma: editableProject.isForDiploma,
             specsNeeded: editableProject.specsNeeded,
         } as ProjectEditable
     }, [editableProject])
+
+    function checkForPrivileges(projectId: number): boolean {
+        // Временная мера, пока нет связи с бэкендом!!!
+        return (projectId % 2) === 0
+    }
 
     return (
         <PopupBaseProvider>
@@ -127,25 +144,29 @@ const HomePage: FC = () => {
                     <ProjectCard
                         key={p.id}
                         projectData={p}
-                        isEditable={p.ownerId === 72}
+                        isProjectOwner={checkForPrivileges(p.id)}
                         onSelect={() => handleSelectProject(p.id)}
                         onEdit={() => handleEditOpen(p.id)}
                     />
                 ))}
 
-                <Card onClick={() => setModalStatus('create')}>
-                    <CardContent className={styles['projects-new']}>
-                        <IconPlusCircle size="m" color="auto" />
-                        Новый проект
-                    </CardContent>
-                </Card>
+                {
+                    checkForPrivileges(2) && (
+                        <Card onClick={() => setModalStatus('create')}>
+                            <CardContent className={styles['projects-new']}>
+                                <IconPlusCircle size="m" color="auto" />
+                                Новый проект
+                            </CardContent>
+                        </Card>
+                    )
+                }
             </div>
 
             <ModalBase
                 hasClose={false}
                 closeOnEsc={false}
                 closeOnOverlayClick={false}
-                onCancel={() => setModalStatus('none')}
+                onClose={() => setModalStatus('none')}
                 opened={modalStatus !== 'none'}
                 placement="center"
                 hasBody
