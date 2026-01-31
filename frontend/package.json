@@ -15,7 +15,6 @@
     "@salutejs/plasma-themes": "^0.39.0",
     "@salutejs/plasma-web": "^1.604.0",
     "@tinymce/tinymce-react": "^6.3.0",
-    "formik": "^2.4.6",
     "postcss": "^8.5.6",
     "postcss-normalize": "^13.0.1",
     "postcss-preset-env": "^10.2.4",
