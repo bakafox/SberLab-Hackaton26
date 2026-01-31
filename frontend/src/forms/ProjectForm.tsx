@@ -3,6 +3,7 @@ import type { ProjectEditable } from '@/types/projects'
 import { Button, Card, CardContent, Note, Switch, TextArea, TextField } from '@salutejs/plasma-web'
 import { useEffect, useState } from 'react'
 import SkillChips from '@/components/SkillChips'
+import { getSpecOptions } from '@/placeholders'
 
 interface Props {
     initialProjectData?: ProjectEditable,
@@ -25,46 +26,17 @@ export const ProjectForm: FC<Props> = ({
         specsNeeded: [],
     })
 
+    const [specs, setSpecs] = useState<Record<string, boolean>>({})
+
     useEffect(() => {
         if (initialProjectData) {
             setProjectData(initialProjectData)
         }
     }, [initialProjectData])
 
-    // Весь этот грандиозный список должен получаться с бэкенда!
-    const [interests, setInterests] = useState<Record<string, boolean>>({
-        'JavaScript': false,
-        'TypeScript': false,
-        'Python': false,
-        'C++': false,
-        'C#': false,
-        'C': false,
-        'Vue': false,
-        'Angular': false,
-        'Svelte': false,
-        'React': false,
-        'Linux': false,
-        'Machine Learning': false,
-        'Virtual Reality': false,
-        'Torch': false,
-        'MatLab': false,
-        'Erland': false,
-        'Julia': false,
-        'Laravel': false,
-        'PHP': false,
-        'Rust': false,
-        'Zig': false,
-        'Django': false,
-        'Java': false,
-        'Kotlin': false,
-        'Flutter': false,
-        'Swift': false,
-        'Unity 3D': false,
-        'Dart': false,
-        'Ruby': false,
-        'Ruby on Rails': false,
-        'PowerShell': false,
-    })
+    useEffect(() => {
+        setSpecs(getSpecOptions().reduce((a, v) => ({ ...a, [v]: false }), {}))
+    }, [])
 
     return (
         <Card style={{ maxWidth: 720 }}>
@@ -90,10 +62,10 @@ export const ProjectForm: FC<Props> = ({
                     </span>
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                        {Object.keys(interests).map(v => (
+                        {Object.keys(specs).map(v => (
                             <SkillChips
-                                key={v} label={v} selected={interests[v]}
-                                onSelect={() => setInterests({ ...interests, [v]: !interests[v] })}
+                                key={v} label={v} selected={specs[v]}
+                                onSelect={() => setSpecs({ ...specs, [v]: !specs[v] })}
                             />
                         ))}
                     </div>
@@ -104,7 +76,7 @@ export const ProjectForm: FC<Props> = ({
                 </div>
 
                 {
-                    Object.keys(interests).filter(v => interests[v]).length < 1 && (
+                    Object.keys(specs).filter(v => specs[v]).length < 1 && (
                         <Note
                             view="warning"
                             text="Проект не будет отображаться в рекомендациях, если
@@ -143,7 +115,7 @@ export const ProjectForm: FC<Props> = ({
                         onClick={() => onSubmit(projectData)}
                         disabled={
                             !projectData.name || !projectData.description
-                            || Object.keys(interests).filter(v => interests[v]).length < 3
+                            || Object.keys(specs).filter(v => specs[v]).length < 3
                         }
                     >
                         {submitLabel}

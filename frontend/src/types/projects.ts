@@ -1,4 +1,4 @@
-import type { UserData } from './users'
+// import type { UserData } from './users'
 
 export interface ProjectPublic {
     id: number,
@@ -11,7 +11,8 @@ export interface ProjectPublic {
 }
 
 export interface ProjectPrivate {
-    members: UserData['id'][],
+    // members: UserData['id'][],
+    members: number,
     activityMap: ProjectPublic['activity'][], // Состоит ровно из 28 чисел
     linkTG: string,
     linkGL: string,
@@ -22,12 +23,18 @@ export interface ProjectPrivate {
 
 export interface ProjectFull extends Omit<
     ProjectPublic,
-    'isPendingReq' | 'isForDiploma' | 'activity'
+    'activity'
 >, ProjectPrivate {}
+
+export interface ProjectOverview extends Omit<
+    ProjectPublic,
+    'activity'
+>, Pick<
+    ProjectPrivate,
+    'members' | 'requests' | 'activityMap'
+> {}
 
 export interface ProjectEditable extends Omit<
     ProjectFull,
-    'id' | 'activity' | 'isPendingReq' | 'members' | 'activityMap' | 'requests'
-> {
-    isForDiploma: boolean,
-}
+    'id' | 'isPendingReq' | 'members' | 'activityMap' | 'requests'
+> {}

@@ -1,8 +1,9 @@
 import type { FC } from 'react'
 import type { ProjectFull } from '@/types/projects'
-import { IconEditOutline } from '@salutejs/plasma-icons'
-import { Card, CardContent, IconButton } from '@salutejs/plasma-web'
+import { IconEditOutline, IconMailOpenOutline, IconPeopleGroupBigOutline } from '@salutejs/plasma-icons'
+import { Card, CardContent, Divider, IconButton } from '@salutejs/plasma-web'
 import { stringToRGBA } from '@/strToRGB'
+import AcitivtyCube from './ActivityCube'
 import styles from './Cards.module.css'
 
 interface Props {
@@ -25,17 +26,17 @@ const ProjectCard: FC<Props> = ({
         >
             <CardContent
                 orientation="vertical"
-                className={styles['card-inner']}
+                className={styles['card-start']}
                 style={{ background: `linear-gradient(
-                    ${stringToRGBA(projectData.name, 0.35)}, ${stringToRGBA(projectData.name, 0.65)}
+                    ${stringToRGBA(projectData.name, 0.35)}, ${stringToRGBA(projectData.name, 0.5)}
                 )` }}
                 onClick={onSelect}
             >
                 <header>
                     <h2>
                         {
-                            projectData.name.length > 42
-                                ? `${projectData.name.slice(0, 42)}…`
+                            projectData.name.length > 28
+                                ? `${projectData.name.slice(0, 28)}…`
                                 : projectData.name
                         }
                     </h2>
@@ -52,15 +53,70 @@ const ProjectCard: FC<Props> = ({
                     }
                 </header>
 
-                <main>
-                    {projectData.isArchived
+                {
+                    projectData.isForDiploma && (
+                        <small>Дипломная работа</small>
+                    )
+                }
+            </CardContent>
+
+            <Divider />
+
+            <CardContent
+                orientation="vertical"
+                className={styles['card-end']}
+            >
+                {
+                    projectData.isArchived
                         ? (
                                 <p>Этот проект архивирован и доступен только для чтения.</p>
                             )
-                        : (
-                                <b>ба бу бе)</b>
-                            )}
-                </main>
+                        : projectData.isPendingReq
+                            ? (
+                                    <p>
+                                        Вы получите доступ к этому проекту, как только куратор
+                                        Сбера обработает и примет вашу заявку.
+                                    </p>
+                                )
+                            : (
+                                    <>
+                                        <b>Активность команды:</b>
+                                        <section className={styles['card-activity__bar']}>
+                                            {projectData.activityMap.slice(-7).map(
+                                                (a, i) => (
+                                                    <AcitivtyCube
+                                                        key={`${a}_${i}`} offset={i} value={a}
+                                                        size="lg"
+                                                    />
+                                                ),
+                                            )}
+                                        </section>
+
+                                        {typeof projectData.requests === 'number'
+                                            ? (
+                                                    <section className={styles['card-activity__events']}>
+                                                        <p>
+                                                            <IconPeopleGroupBigOutline /> {projectData.members}
+                                                        </p>
+
+                                                        <p>
+                                                            <IconMailOpenOutline /> {projectData.requests}
+                                                        </p>
+                                                    </section>
+                                                )
+                                            : (
+                                                    <section className={styles['card-activity__events']}>
+                                                        <p>
+                                                            <IconPeopleGroupBigOutline />
+                                                            Участников:
+                                                            {' '}
+                                                            {projectData.members}
+                                                        </p>
+                                                    </section>
+                                                )}
+                                    </>
+                                )
+                }
             </CardContent>
         </Card>
     )

@@ -2,8 +2,9 @@ import type { FC } from 'react'
 import type { RegisterData } from '@/types/auth'
 import { Button, Note, Select, TextField } from '@salutejs/plasma-web'
 import { Editor } from '@tinymce/tinymce-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import SkillChips from '@/components/SkillChips'
+import { getSpecOptions } from '@/placeholders'
 
 const roleItems = [
     { value: 'student', label: 'Студент' },
@@ -16,7 +17,7 @@ const roleItems = [
 ]
 
 const RegisterForm: FC<{
-    onRegister: (rd: RegisterData) => Promise<void>,
+    onRegister: (rd: RegisterData) => void,
 }> = ({ onRegister }) => {
     const editorApiKey = import.meta.env.VITE_TINYMCE_KEY
     const editorRef = useRef<any>(null)
@@ -30,40 +31,11 @@ const RegisterForm: FC<{
     const [lastname, setLastname] = useState<string>('')
     const [role, setRole] = useState<string>('')
 
-    // Весь этот грандиозный список должен получаться с бэкенда!
-    const [interests, setInterests] = useState<Record<string, boolean>>({
-        'JavaScript': false,
-        'TypeScript': false,
-        'Python': false,
-        'C++': false,
-        'C#': false,
-        'C': false,
-        'Vue': false,
-        'Angular': false,
-        'Svelte': false,
-        'React': false,
-        'Linux': false,
-        'Machine Learning': false,
-        'Virtual Reality': false,
-        'Torch': false,
-        'MatLab': false,
-        'Erland': false,
-        'Julia': false,
-        'Laravel': false,
-        'PHP': false,
-        'Rust': false,
-        'Zig': false,
-        'Django': false,
-        'Java': false,
-        'Kotlin': false,
-        'Flutter': false,
-        'Swift': false,
-        'Unity 3D': false,
-        'Dart': false,
-        'Ruby': false,
-        'Ruby on Rails': false,
-        'PowerShell': false,
-    })
+    const [specs, setSpecs] = useState<Record<string, boolean>>({})
+
+    useEffect(() => {
+        setSpecs(getSpecOptions().reduce((a, v) => ({ ...a, [v]: false }), {}))
+    }, [])
 
     return (
         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -133,17 +105,17 @@ const RegisterForm: FC<{
                 </span>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 4px' }}>
-                    {Object.keys(interests).map(v => (
+                    {Object.keys(specs).map(v => (
                         <SkillChips
-                            key={v} label={v} selected={interests[v]}
-                            onSelect={() => setInterests({ ...interests, [v]: !interests[v] })}
+                            key={v} label={v} selected={specs[v]}
+                            onSelect={() => setSpecs({ ...specs, [v]: !specs[v] })}
                         />
                     ))}
                 </div>
             </div>
 
             {
-                Object.keys(interests).filter(v => interests[v]).length < 3 && (
+                Object.keys(specs).filter(v => specs[v]).length < 3 && (
                     <Note
                         view="warning"
                         text="Выберите не менее 3, чтобы продолжить."
@@ -162,7 +134,7 @@ const RegisterForm: FC<{
                 disabled={(
                     !email.includes('@') || !email.includes('.') || password.length < 8
                     || !firstname || !surname || !role
-                    || Object.keys(interests).filter(v => interests[v]).length < 3
+                    || Object.keys(specs).filter(v => specs[v]).length < 3
                 )}
                 onClick={() => onRegister({
                     email,
@@ -170,7 +142,7 @@ const RegisterForm: FC<{
                     name: `${surname} ${firstname} ${lastname}`,
                     bio: editorRef.current.getContent(),
                     role,
-                    interests: Object.keys(interests),
+                    specs: Object.keys(specs),
                 })}
             >
                 Войти

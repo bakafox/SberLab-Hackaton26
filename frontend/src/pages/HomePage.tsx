@@ -1,12 +1,12 @@
-/* eslint-disable antfu/consistent-list-newline */
 import type { FC } from 'react'
 import type { ProjectEditable, ProjectFull } from '@/types/projects'
 import { IconPlusCircle } from '@salutejs/plasma-icons'
 import { Card, CardContent, ModalBase, PopupBaseProvider } from '@salutejs/plasma-web'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ProjectCard from '@/components/ProjectCard'
 import ProjectForm from '@/forms/ProjectForm'
+import { getHomeProjects } from '@/placeholders'
 import styles from './HomePage.module.css'
 
 type ModalStatus = 'create' | 'edit' | 'none'
@@ -16,61 +16,11 @@ const HomePage: FC = () => {
     const [modalStatus, setModalStatus] = useState<ModalStatus>('none')
     const [modalProjectId, setModalProjectId] = useState<number>(0)
 
-    const [projects, setProjects] = useState<ProjectFull[]>([
-        {
-            id: 1,
-            name: 'Мой проект один',
-            description: '<p>ddfgdfgsfdg<p>',
-            specsNeeded: ['TypeScript', 'Java', 'Kotlin', 'Linux', 'Ruby'],
-            activityMap: [
-                0.7, 0.9, 0.3, 0.4, 0, 0, 0,
-                0.8, 0.6, 0.1, 0.5, 0.2, 0.1, 0,
-                0.3, 0.7, 0.9, 0.3, 0.6, 0, 0,
-                0.5, 0.2, 0.2, 0.6, 0.1, 0, 0,
+    const [projects, setProjects] = useState<ProjectFull[]>([])
 
-            ],
-            linkGL: '',
-            linkTG: 'https://t.me/dfsdfsdf',
-            linksEtc: [],
-            members: [1, 2, 3, 4],
-            isArchived: false,
-        },
-        {
-            id: 2,
-            name: 'Ещё один проект мой',
-            description: '<p>ddfgdfgsfdg<p>',
-            specsNeeded: ['Python'],
-            activityMap: [
-                0.2, 0.1, 0.6, 0.3, 0.4, 0, 0,
-                0, 0.1, 0, 0.1, 0.6, 0.3, 0,
-                0.4, 0, 0.1, 0, 0.2, 0.6, 0,
-                0.3, 0, 0.4, 0.1, 0, 0.2, 0.1,
-            ],
-            linkGL: 'https://gitlab.com/blablabla',
-            linkTG: 'http://t.me/dfsdfsdf',
-            linksEtc: ['https://vk.com/multiprogramm'],
-            members: [
-                1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
-            isArchived: false,
-        },
-        {
-            id: 4,
-            name: 'ялялялялялялялялялялялялялялляляляляляляляляля',
-            description: 'euyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhg',
-            specsNeeded: ['Laravel', 'Zig', 'Rust', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Django', 'Linux'],
-            activityMap: [
-                0, 0, 0, 0, 0, 0, 0,
-                0, 0, 0, 0, 0, 0, 0,
-                0, 0, 0, 0, 0, 0, 0,
-                0, 0, 0, 0, 0, 0, 0,
-            ],
-            linkGL: 'https://gitlab.com/blablabla',
-            linkTG: 'http://t.me/dfsdfsdf',
-            linksEtc: ['google.com', 'yandex.ru', 'yahoo.com'],
-            members: [1, 2, 3, 4],
-            isArchived: true,
-        },
-    ])
+    useEffect(() => {
+        setProjects(getHomeProjects())
+    }, [])
 
     const handleEditOpen = useCallback((id: number) => {
         setModalProjectId(id)

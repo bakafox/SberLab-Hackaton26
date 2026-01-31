@@ -10,5 +10,5 @@ export interface UserData {
     name: string,
     bio?: string, // Может отсутствовать
     role: string,
-    interests: string[],
+    specs: string[],
 }

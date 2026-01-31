@@ -9,5 +9,5 @@ export interface RegisterData {
     name: string,
     bio: string,
     role?: string, // ТОЛЬКО ДЛЯ ОТЛАДКИ
-    interests: string[],
+    specs: string[],
 }
