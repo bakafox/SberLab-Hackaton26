@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ProjectCard from '@/components/ProjectCard'
 import ProjectForm from '@/forms/ProjectForm'
-import { getHomeProjects } from '@/placeholders'
+import { getHomeProjects, getMyUserData } from '@/placeholders'
 import styles from './HomePage.module.css'
 
 type ModalStatus = 'create' | 'edit' | 'none'
@@ -17,6 +17,7 @@ const HomePage: FC = () => {
     const [modalProjectId, setModalProjectId] = useState<number>(0)
 
     const [projects, setProjects] = useState<ProjectFull[]>([])
+    const userdata = getMyUserData()
 
     useEffect(() => {
         setProjects(getHomeProjects())
@@ -88,8 +89,7 @@ const HomePage: FC = () => {
     }, [editableProject])
 
     function checkForPrivileges(projectId: number): boolean {
-        // Временная мера, пока нет связи с бэкендом!!!
-        return (projectId % 2) === 0
+        return userdata.role !== 'student'
     }
 
     return (
@@ -109,7 +109,7 @@ const HomePage: FC = () => {
                     ))}
 
                     {
-                        checkForPrivileges(2) && (
+                        (userdata.role !== 'student') && (
                             <Card onClick={() => setModalStatus('create')}>
                                 <CardContent className={styles['projects-new']}>
                                     <IconPlusCircle size="m" color="auto" />

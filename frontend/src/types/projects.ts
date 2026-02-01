@@ -38,3 +38,5 @@ export interface ProjectEditable extends Omit<
     ProjectFull,
     'id' | 'isPendingReq' | 'members' | 'activityMap' | 'requests'
 > {}
+
+export type AnyProject = ProjectPublic & Partial<ProjectFull>

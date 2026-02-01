@@ -9,8 +9,7 @@ import PanelLayout from './layouts/PanelLayout'
 const AuthPage = lazy(() => import('./pages/AuthPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
 const ExplorePage = lazy(() => import('./pages/ExplorePage'))
-// const ProjectPage = lazy(() => import('./pages/ProjectPage'))
-// const RequestsPage = lazy(() => import('./pages/RequestsPage'))
+const ProjectPage = lazy(() => import('./pages/ProjectPage'))
 // const BioEditPage = lazy(() => import('./pages/BioEditPage'))
 
 const Theme = createGlobalStyle(plasma_web__light)
@@ -24,8 +23,7 @@ const App: FC = () => {
                 <Route path="/" element={<PanelLayout />}>
                     <Route index element={<HomePage />} />
                     <Route path="explore" element={<ExplorePage />} />
-                    {/* <Route path="project/:projectId" element={<ProjectPage />} /> */}
-                    {/* <Route path="project/:projectId/requests" element={<RequestsPage />} /> */}
+                    <Route path="projects/:projectId" element={<ProjectPage />} />
                     {/* <Route path="bio" element={<BioEditPage />} /> */}
                     <Route path="*" element={<Navigate to="/" />} />
                 </Route>

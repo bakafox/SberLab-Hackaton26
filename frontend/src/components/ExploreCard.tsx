@@ -1,38 +1,24 @@
 import type { FC } from 'react'
 import type { ProjectPublic } from '@/types/projects'
 import { Card, CardContent, Divider } from '@salutejs/plasma-web'
-import { stringToRGBA } from '@/strToRGB'
+import { getActivityStatus, stringToRGBA } from '@/utils'
 import styles from './Cards.module.css'
 import SkillChips from './SkillChips'
 
 interface Props {
     projectData: ProjectPublic,
-    onExpand: () => void,
-}
-
-function getActivityStatus(activity: number): string {
-    return activity === 0.0
-        ? 'Проект только стартовал!'
-        : activity < 0.2
-            ? 'Неактивный проект.'
-            : activity < 0.4
-                ? 'Малоактивный проект'
-                : activity < 0.6
-                    ? 'Перспективный проект'
-                    : activity < 0.8
-                        ? 'Активный проект'
-                        : 'Трендовый проект!'
+    onSelect: () => void,
 }
 
 const ExploreCard: FC<Props> = ({
     projectData,
-    onExpand,
+    onSelect,
 }) => {
     return (
         <Card
             tabIndex={0} orientation="vertical"
             className={styles['card-outer']}
-            onClick={onExpand}
+            onClick={onSelect}
         >
             <CardContent
                 orientation="vertical"
@@ -63,7 +49,8 @@ const ExploreCard: FC<Props> = ({
                     <small>Мы&nbsp;ищем:</small>
                     {projectData.specsNeeded.map(skill => (
                         <SkillChips
-                            key={skill} label={skill} selected={true}
+                            key={skill}
+                            label={skill} selected={true} size="s"
                         />
                     ))}
                 </div>

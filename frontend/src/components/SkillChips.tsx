@@ -1,17 +1,18 @@
 import type { FC } from 'react'
 import { Button } from '@salutejs/plasma-web'
-import { stringToRGBA } from '@/strToRGB'
+import { stringToRGBA } from '@/utils'
 
 const SkillChips: FC<{
     label: string,
     selected?: boolean,
     onSelect?: () => void,
     disabled?: boolean,
-}> = ({ label, selected, onSelect, disabled = false }) => {
+    size: 'l' | 's',
+}> = ({ label, selected, onSelect, disabled = false, size }) => {
     return (
         <Button
             key={label} text={label}
-            size={onSelect ? 's' : 'xxs'} pin="circle-circle"
+            size={size === 'l' ? 's' : 'xxs'} pin="circle-circle"
             style={{ backgroundColor: stringToRGBA(label, selected ? 1 : 0.4) }}
             view={selected ? 'black' : 'white'}
             onClick={onSelect}

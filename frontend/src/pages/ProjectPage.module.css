@@ -1,0 +1,46 @@
+.page-wrap {
+    display: flex; flex-direction: column;
+    flex: 1;
+}
+
+.title {
+    display: flex;
+    padding: 20px;
+}
+
+.twocol {
+    display: flex; flex-direction: row;
+    padding: 0 20px;
+}
+
+.heatmap {
+    flex: 1;
+    margin-bottom: 20px;
+}
+.heatmap-inner {
+    width: 380px;
+    border: 20px solid white;
+    box-shadow: 0 4px 12px #0002;
+    margin-bottom: 12px;
+}
+
+.actions {
+    display: flex; flex-direction: column;
+    padding: 20px;
+}
+
+.specs {
+    padding: 0 20px;
+
+    & > h3 {
+        margin-bottom: 4px;
+    }
+}
+.specs-inner {
+    display: flex; flex-direction: row;
+    gap: 4px;
+}
+
+.description {
+    padding: 12px 20px;
+}

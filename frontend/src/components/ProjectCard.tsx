@@ -2,8 +2,8 @@ import type { FC } from 'react'
 import type { ProjectFull } from '@/types/projects'
 import { IconEditOutline, IconMailOpenOutline, IconPeopleGroupBigOutline } from '@salutejs/plasma-icons'
 import { Card, CardContent, Divider, IconButton } from '@salutejs/plasma-web'
-import { stringToRGBA } from '@/strToRGB'
-import AcitivtyCube from './ActivityCube'
+import { stringToRGBA } from '@/utils'
+import ActivityCube from './ActivityCube'
 import styles from './Cards.module.css'
 
 interface Props {
@@ -84,9 +84,9 @@ const ProjectCard: FC<Props> = ({
                                         <section className={styles['card-activity__bar']}>
                                             {projectData.activityMap.slice(-7).map(
                                                 (a, i) => (
-                                                    <AcitivtyCube
-                                                        key={`${a}_${i}`} offset={i} value={a}
-                                                        size="lg"
+                                                    <ActivityCube
+                                                        key={`${a}_${i}`} offset={7 - i} value={a}
+                                                        size="m"
                                                     />
                                                 ),
                                             )}
@@ -95,23 +95,23 @@ const ProjectCard: FC<Props> = ({
                                         {typeof projectData.requests === 'number'
                                             ? (
                                                     <section className={styles['card-activity__events']}>
-                                                        <p>
+                                                        <div>
                                                             <IconPeopleGroupBigOutline /> {projectData.members}
-                                                        </p>
+                                                        </div>
 
-                                                        <p>
+                                                        <div>
                                                             <IconMailOpenOutline /> {projectData.requests}
-                                                        </p>
+                                                        </div>
                                                     </section>
                                                 )
                                             : (
                                                     <section className={styles['card-activity__events']}>
-                                                        <p>
+                                                        <div>
                                                             <IconPeopleGroupBigOutline />
                                                             Участников:
                                                             {' '}
                                                             {projectData.members}
-                                                        </p>
+                                                        </div>
                                                     </section>
                                                 )}
                                     </>

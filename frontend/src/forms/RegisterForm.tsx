@@ -69,7 +69,7 @@ const RegisterForm: FC<{
             </div>
 
             <h3 style={{ textAlign: 'center' }}>
-                Данные ниже вы можете изменить позднее
+                Данные ниже вы сможете изменить позднее
             </h3>
 
             <div>

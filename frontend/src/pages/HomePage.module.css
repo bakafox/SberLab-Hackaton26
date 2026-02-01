@@ -1,6 +1,8 @@
 .page-wrap {
     display: flex; flex-direction: row; flex-wrap: wrap;
-    justify-content: center; margin: auto;
+    justify-content: center;
+    margin: auto; margin-top: 40px;
+    max-width: 1200px;
 }
 
 .projects-new {

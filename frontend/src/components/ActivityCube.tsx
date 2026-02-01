@@ -4,7 +4,7 @@ import { Tooltip } from '@salutejs/plasma-web'
 interface ActivityCubeProps {
     offset: number, // Дней от сегодня (0 = сегодня)
     value: number,
-    size?: 'sm' | 'lg',
+    size?: 'm' | 'l',
 }
 
 function clamp(v: number, min = 0, max = 1) {
@@ -32,14 +32,14 @@ function getDateByOffset(offset: number) {
     return d
 }
 
-const AcitivtyCube: FC<ActivityCubeProps> = ({
+const ActivityCube: FC<ActivityCubeProps> = ({
     offset,
     value,
-    size = 'sm',
+    size = 'm',
 }) => {
     const date = getDateByOffset(offset)
 
-    const cubeSize = size === 'lg' ? 36 : 24
+    const cubeSize = (size === 'l') ? 48 : 36
     const backgroundColor = interpolateColor(value)
 
     const tooltipText = `${date.toLocaleDateString()} — ${value.toFixed(2)} активности`
@@ -51,8 +51,15 @@ const AcitivtyCube: FC<ActivityCubeProps> = ({
                 height: cubeSize,
                 backgroundColor,
                 cursor: 'default',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
             }}
-        />
+        >
+            { size === 'l' && (
+                <span>{value.toFixed(2)}</span>
+            )}
+        </div>
     )
 
     return (
@@ -67,4 +74,4 @@ const AcitivtyCube: FC<ActivityCubeProps> = ({
     )
 }
 
-export default AcitivtyCube
+export default ActivityCube

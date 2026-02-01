@@ -1,24 +1,37 @@
 import type { FC } from 'react'
 
-import { IconFilterFunnelOutline, IconLogout } from '@salutejs/plasma-icons'
-import { Button, LinkButton } from '@salutejs/plasma-web'
+import { IconChevronCircleLeftOutline, IconFilterFunnelOutline, IconLogout } from '@salutejs/plasma-icons'
+import { Button } from '@salutejs/plasma-web'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 
-import { useEffect } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { getMyUserData } from '@/placeholders'
 import styles from './PanelLayout.module.css'
 
 const Layout: FC = () => {
     const navigate = useNavigate()
+    const location = useLocation()
+    const userdata = getMyUserData()
 
     return (
         <div className={styles['layout-wrap']}>
             <header>
-                <section className={styles['header-nav']}>
-                    <IconFilterFunnelOutline
-                        size="m" style={{ transform: 'rotate(200deg)' }}
-                    />
-                    <h3>Лабораториум</h3>
-                </section>
+                {
+                    !location.pathname.includes('projects')
+                        ? (
+                                <section className={styles['header-nav']}>
+                                    <IconFilterFunnelOutline size="m" color="auto" className={styles.logo} />
+                                    <h3>Лабораториум</h3>
+                                </section>
+                            )
+                        : (
+                                <section className={styles['header-nav']}>
+                                    <Button view="clear" onClick={() => navigate(-1)} className={styles.back}>
+                                        <IconChevronCircleLeftOutline size="m" color="auto" />
+                                        <big>&nbsp;Назад</big>
+                                    </Button>
+                                </section>
+                            )
+                }
 
                 <section className={styles['header-links']}>
                     <NavLink
@@ -42,7 +55,7 @@ const Layout: FC = () => {
                 </section>
 
                 <section className={styles['header-nav']}>
-                    <p>Владимир</p>
+                    <p>{userdata.name.split(' ')[0]}</p>
                     <Button
                         size="s" view="clear" onClick={() => navigate('/auth')}
                     >

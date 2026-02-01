@@ -1,11 +1,13 @@
 .page-wrap {
     display: flex; flex-direction: row; flex-wrap: wrap;
-    justify-content: center; margin: auto;
+    justify-content: center;
+    margin: auto; margin-top: 60px;
+    max-width: 1200px;
 }
 
 .search-wrap {
     display: flex; flex-direction: column;
-    margin-bottom: 32px; gap: 12px;
+    gap: 12px;
 
     & h2 {
         text-align: center;
