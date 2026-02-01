@@ -11,7 +11,7 @@ export function getMyUserData(): UserData {
         bio: '<p>hello world!</p>',
         role: 'admin', // <-- Измени на student, чтобы лишиться всех прав! ^_^
         specs: [
-            'TypeScript', 'JavaScript', 'HolyC',
+            'TypeScript', 'JavaScript', 'Machine Learning',
         ],
     }
 }
@@ -464,7 +464,7 @@ export function getProjectById(projectId: number): AnyProject | null {
 
     if (projectInQuestion.isMember) {
         const { isMember, ...rest } = projectInQuestion
-        return rest
+        return rest as AnyProject
     }
     else {
         return {

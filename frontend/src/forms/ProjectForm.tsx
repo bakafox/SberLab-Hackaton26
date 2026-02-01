@@ -1,7 +1,8 @@
 import type { FC } from 'react'
 import type { ProjectEditable } from '@/types/projects'
 import { Button, Card, CardContent, Note, Switch, TextArea, TextField } from '@salutejs/plasma-web'
-import { useEffect, useState } from 'react'
+import { Editor } from '@tinymce/tinymce-react'
+import { useEffect, useRef, useState } from 'react'
 import SkillChips from '@/components/SkillChips'
 import { getSpecOptions } from '@/placeholders'
 
@@ -18,6 +19,9 @@ export const ProjectForm: FC<Props> = ({
     onSubmit,
     onCancel,
 }) => {
+    const editorApiKey = import.meta.env.VITE_TINYMCE_KEY
+    const editorRef = useRef<any>(null)
+
     const [projectData, setProjectData] = useState<ProjectEditable>({
         name: '',
         description: '',
@@ -39,11 +43,13 @@ export const ProjectForm: FC<Props> = ({
     }, [initialProjectData])
 
     useEffect(() => {
-        setSpecs(getSpecOptions().reduce((a, v) => ({ ...a, [v]: false }), {}))
+        setSpecs(
+            getSpecOptions().reduce((a, v) => ({ ...a, [v]: projectData.specsNeeded.includes(v) }), {}),
+        )
     }, [])
 
     return (
-        <Card style={{ maxWidth: 720 }}>
+        <Card style={{ minWidth: 480 }}>
             <CardContent style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <TextField
                     label="Название проекта" size="m"
@@ -54,11 +60,28 @@ export const ProjectForm: FC<Props> = ({
 
                 <span>Описание проекта:</span>
 
-                <TextArea
-                    rows={4} size="m"
-                    value={projectData.description}
-                    onChange={e =>
-                        setProjectData({ ...projectData, description: e.target.value })}
+                <Editor
+                    apiKey={editorApiKey}
+                    onInit={(_event, editor) => editorRef.current = editor}
+                    initialValue={projectData.description ?? ''}
+                    init={{
+                        menubar: false,
+                        plugins: [
+                            'link',
+                            'image',
+                            'preview',
+                            'searchreplace',
+                            'wordcount',
+                            'code',
+                            'media',
+                            'table',
+                            'emoticons',
+                            'lists',
+                        ],
+                        toolbar: 'bold italic fontsize fontfamily | alignleft aligncenter alignright alignjustify link image code',
+                        content_style: 'body { font-family: Arial, sans-serif; font-size: 14px }',
+                        height: 400,
+                    }}
                 />
 
                 <div>
@@ -145,6 +168,7 @@ export const ProjectForm: FC<Props> = ({
                         view="accent" size="m" stretch
                         onClick={() => onSubmit({
                             ...projectData,
+                            description: editorRef.current.getContent(),
                             linksEtc: links.split('\n').filter(l => l.trim().length > 3),
                         })}
                         disabled={

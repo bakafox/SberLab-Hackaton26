@@ -89,7 +89,8 @@ const HomePage: FC = () => {
         }
     }, [editableProject])
 
-    function checkForPrivileges(projectId: number): boolean {
+    function checkForPrivileges(_projectId: number): boolean {
+        // Временная версия, пока нет связис бэкендом
         return userdata.role !== 'student'
     }
 

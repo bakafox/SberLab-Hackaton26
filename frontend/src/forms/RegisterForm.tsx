@@ -107,7 +107,8 @@ const RegisterForm: FC<{
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 4px' }}>
                     {Object.keys(specs).map(v => (
                         <SkillChips
-                            key={v} label={v} selected={specs[v]}
+                            key={v} label={v} size="l"
+                            selected={specs[v]}
                             onSelect={() => setSpecs({ ...specs, [v]: !specs[v] })}
                         />
                     ))}

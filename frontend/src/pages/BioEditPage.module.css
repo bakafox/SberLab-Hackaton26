@@ -1,0 +1,18 @@
+.layout-wrap {
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    justify-content: center;
+    margin: auto; margin-top: 60px;
+    width: 100%;
+}
+
+.login-card {
+    min-width: 480px; max-width: 640px;
+    padding: 20px;
+
+    & > div > div {
+        min-width: 480px; max-height: 80vh;
+        overflow: scroll;
+        background-color: #fff;
+        padding: 20px;
+    }
+}

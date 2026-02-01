@@ -7,11 +7,11 @@ interface ActivityCubeProps {
     size?: 'm' | 'l',
 }
 
-function clamp(v: number, min = 0, max = 1) {
+function clamp(v: number, min = 0, max = 1): number {
     return Math.min(max, Math.max(min, v))
 }
 
-function interpolateColor(t: number) {
+function interpolateColor(t: number): string {
     if (t === 0) {
         return `rgb(222, 222, 222)`
     }
@@ -26,7 +26,7 @@ function interpolateColor(t: number) {
     return `rgb(${r}, ${g}, ${b})`
 }
 
-function getDateByOffset(offset: number) {
+function getDateByOffset(offset: number): Date {
     const d = new Date()
     d.setDate(d.getDate() - offset)
     return d

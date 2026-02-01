@@ -1,3 +1,4 @@
+/* eslint-disable no-alert */
 import type { FC } from 'react'
 import type { AnyProject, ProjectEditable } from '@/types/projects'
 import { IconDisclosureRightOutline, IconEditOutline, IconHierarchy, IconLink, IconMailOpenOutline, IconPeopleGroupBigOutline, IconTelegramFill } from '@salutejs/plasma-icons'
@@ -92,11 +93,18 @@ const ProjectPage: FC = () => {
                                     )}
                                 </div>
 
-                                <a href="#">Смотреть разбивку по каждому участнику команды</a>
+                                <a
+                                    href="#" onClick={() => alert('Пока заглушка, но однажды всё будет!')}
+                                >
+                                    Смотреть разбивку по каждому участнику команды
+                                </a>
                             </section>
 
                             <section className={styles.actions}>
-                                <Button size="m" view="clear">
+                                <Button
+                                    size="m" view="clear"
+                                    onClick={() => alert('Пока заглушка, но однажды всё будет!')}
+                                >
                                     <IconPeopleGroupBigOutline />
                                     <span>&nbsp;Участников: {projectData.members}</span>
                                     <IconDisclosureRightOutline />
@@ -104,7 +112,10 @@ const ProjectPage: FC = () => {
 
                                 {userdata.role !== 'student' && (
                                     <>
-                                        <Button size="m" view="clear">
+                                        <Button
+                                            size="m" view="clear"
+                                            onClick={() => alert('Пока заглушка, но однажды всё будет!')}
+                                        >
                                             <IconMailOpenOutline />
                                             <span>&nbsp;Заявок: {projectData.requests ?? 0}</span>
                                             <IconDisclosureRightOutline />
@@ -141,7 +152,7 @@ const ProjectPage: FC = () => {
                                 )}
 
                                 {(projectData?.linksEtc?.length ?? -1) > 0 && (
-                                    projectData.linksEtc!.map((l, i) => (
+                                    projectData.linksEtc!.map(l => (
                                         <a key={l} href={l} target="_blank">
                                             <Button size="m" view="clear">
                                                 <IconLink />
