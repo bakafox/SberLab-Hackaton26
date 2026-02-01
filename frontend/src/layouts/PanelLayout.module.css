@@ -1,6 +1,7 @@
 .layout-wrap {
     flex: 1;
     display: flex; flex-direction: column;
+    max-height: 100%; overflow-y: auto;
 }
 
 .layout-wrap > header {
@@ -11,6 +12,7 @@
     position: sticky; top: 0;
     z-index: 999;
     background-color: #ddf9;
+    backdrop-filter: blur(3px);
 }
 
 .header-nav, .header-links {

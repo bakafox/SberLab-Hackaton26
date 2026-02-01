@@ -35,8 +35,8 @@ const ProjectCard: FC<Props> = ({
                 <header>
                     <h2>
                         {
-                            projectData.name.length > 28
-                                ? `${projectData.name.slice(0, 28)}…`
+                            projectData.name.length > 26
+                                ? `${projectData.name.slice(0, 26)}…`
                                 : projectData.name
                         }
                     </h2>
@@ -44,7 +44,7 @@ const ProjectCard: FC<Props> = ({
                     {
                         isProjectOwner && (
                             <IconButton
-                                view="white" size="xs"
+                                view="white" size="xs" style={{ minWidth: 32 }}
                                 onClick={(e) => { e.stopPropagation(); onEdit() }}
                             >
                                 <IconEditOutline size="xs" />

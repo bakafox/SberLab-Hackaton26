@@ -44,8 +44,8 @@ const ExploreCard: FC<Props> = ({
                 <header>
                     <h2>
                         {
-                            projectData.name.length > 42
-                                ? `${projectData.name.slice(0, 42)}…`
+                            projectData.name.length > 46
+                                ? `${projectData.name.slice(0, 46)}…`
                                 : projectData.name
                         }
                     </h2>

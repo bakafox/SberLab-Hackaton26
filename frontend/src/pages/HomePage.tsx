@@ -34,52 +34,57 @@ const HomePage: FC = () => {
     const handleCreate = useCallback((newData: ProjectEditable) => {
         // Здесь типа загрузка и получение НОВОГО ID
         // (по идее тут получаем как раз верный проект)
-        const newProject: ProjectFull = {
-            id: projects.length - 1,
-            activityMap: [],
-            name: newData.name,
-            description: newData.description,
-            isArchived: newData.isArchived,
-            specsNeeded: newData.specsNeeded,
-            linkGL: newData.linkGL,
-            linkTG: newData.linkTG,
-            linksEtc: newData.linksEtc,
-            members: [],
-        }
+        setProjects((prev) => {
+            const newProject: ProjectFull = {
+                id: Math.max(0, ...prev.map(p => p.id)) + 1,
+                activityMap: [],
+                name: newData.name,
+                description: newData.description,
+                isArchived: newData.isArchived,
+                isForDiploma: newData.isForDiploma,
+                isPendingReq: false,
+                specsNeeded: newData.specsNeeded,
+                linkGL: newData.linkGL,
+                linkTG: newData.linkTG,
+                linksEtc: newData.linksEtc,
+                members: 1,
+                requests: 0,
+            }
 
-        setProjects([...projects, newProject])
+            return [...prev, newProject]
+        })
+
+        setModalStatus('none')
     }, [])
 
     const handleEdit = useCallback((newData: ProjectEditable) => {
         // Здесь типа загрузка изменений
-        const newProject: ProjectFull = {
-            ...projects[modalProjectId],
-            name: newData.name,
-            description: newData.description,
-            isArchived: newData.isArchived,
-            specsNeeded: newData.specsNeeded,
-            linkGL: newData.linkGL,
-            linkTG: newData.linkTG,
-            linksEtc: newData.linksEtc,
-        }
+        setProjects(prev =>
+            prev.map(p =>
+                p.id === modalProjectId
+                    ? {
+                            ...p,
+                            ...newData,
+                        }
+                    : p,
+            ),
+        )
 
-        setProjects(projects.map(p => p.id === modalProjectId ? newProject : p))
-    }, [])
+        setModalStatus('none')
+    }, [modalProjectId])
 
     const editableProject = useMemo(() => {
         return projects.find(p => p.id === modalProjectId) ?? null
-    }, [modalProjectId])
+    }, [projects, modalProjectId])
 
     const initialProjectData = useMemo(() => {
-        if (!editableProject)
+        if (!editableProject) {
             return undefined
+        }
 
         return {
-            name: editableProject.name,
-            description: editableProject.description,
-            isArchived: editableProject.isArchived,
-            specsNeeded: editableProject.specsNeeded,
-        } as ProjectEditable
+            ...editableProject,
+        }
     }, [editableProject])
 
     function checkForPrivileges(projectId: number): boolean {
@@ -89,27 +94,31 @@ const HomePage: FC = () => {
 
     return (
         <PopupBaseProvider>
-            <div className={styles['layout-wrap']}>
-                {projects.map(p => (
-                    <ProjectCard
-                        key={p.id}
-                        projectData={p}
-                        isProjectOwner={checkForPrivileges(p.id)}
-                        onSelect={() => handleSelectProject(p.id)}
-                        onEdit={() => handleEditOpen(p.id)}
-                    />
-                ))}
+            <div className={styles['page-wrap']}>
+                <h3>Выберите карточку проекта, чтобы увидеть подробности.</h3>
 
-                {
-                    checkForPrivileges(2) && (
-                        <Card onClick={() => setModalStatus('create')}>
-                            <CardContent className={styles['projects-new']}>
-                                <IconPlusCircle size="m" color="auto" />
-                                Новый проект
-                            </CardContent>
-                        </Card>
-                    )
-                }
+                <div className={styles['page-wrap']}>
+                    {projects.map(p => (
+                        <ProjectCard
+                            key={p.id}
+                            projectData={p}
+                            isProjectOwner={checkForPrivileges(p.id)}
+                            onSelect={() => handleSelectProject(p.id)}
+                            onEdit={() => handleEditOpen(p.id)}
+                        />
+                    ))}
+
+                    {
+                        checkForPrivileges(2) && (
+                            <Card onClick={() => setModalStatus('create')}>
+                                <CardContent className={styles['projects-new']}>
+                                    <IconPlusCircle size="m" color="auto" />
+                                    Новый проект
+                                </CardContent>
+                            </Card>
+                        )
+                    }
+                </div>
             </div>
 
             <ModalBase

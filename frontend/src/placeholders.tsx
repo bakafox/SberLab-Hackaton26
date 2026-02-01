@@ -1,6 +1,7 @@
 /* eslint-disable antfu/consistent-list-newline */
 
-import type { ProjectFull, ProjectOverview, ProjectPublic } from './types/projects'
+import type { ProjectFull, ProjectPublic } from './types/projects'
+import type { UserData } from './types/users'
 
 export function getHomeProjects(): ProjectFull[] {
     return [
@@ -65,7 +66,7 @@ export function getHomeProjects(): ProjectFull[] {
         },
         {
             id: 4,
-            name: 'ялялялялялялялялялялялялялялляляляляляляляляля',
+            name: 'ялялялялялялялялялялялялялялляляляляляляляляляля',
             description: 'euyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhg',
             specsNeeded: ['Laravel', 'Zig', 'Rust', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Django', 'Linux'],
             activityMap: [
@@ -101,6 +102,123 @@ export function getHomeProjects(): ProjectFull[] {
             isForDiploma: false,
             isPendingReq: true,
         },
+        {
+            id: 6,
+            name: 'Мой проект один',
+            description: '<p>ddfgdfgsfdg<p>',
+            specsNeeded: ['TypeScript', 'Java', 'Kotlin', 'Linux', 'Ruby'],
+            activityMap: [
+                0.7, 0.9, 0.3, 0.4, 0, 0, 0,
+                0.8, 0.6, 0.1, 0.5, 0.2, 0.1, 0,
+                0.3, 0.7, 0.9, 0.3, 0.6, 0, 0,
+                0.5, 0.2, 0.2, 0.6, 0.1, 0, 0,
+            ],
+            linkGL: '',
+            linkTG: 'https://t.me/dfsdfsdf',
+            linksEtc: [],
+            members: 14,
+            requests: 3,
+            isArchived: false,
+            isForDiploma: true,
+            isPendingReq: false,
+        },
+        {
+            id: 7,
+            name: 'Ещё один проект мой',
+            description: '<p>ddfgdfgsfdg<p>',
+            specsNeeded: ['Python'],
+            activityMap: [
+                0.2, 0.1, 0.6, 0.3, 0.4, 0, 0,
+                0, 0.1, 0, 0.1, 0.6, 0.3, 0,
+                0.4, 0, 0.1, 0, 0.2, 0.6, 0,
+                0.3, 0, 0.4, 0.1, 0, 0.2, 0.1,
+            ],
+            linkGL: 'https://gitlab.com/blablabla',
+            linkTG: 'http://t.me/dfsdfsdf',
+            linksEtc: ['https://vk.com/multiprogramm'],
+            members: 19,
+            isArchived: false,
+            isForDiploma: false,
+            isPendingReq: false,
+        },
+        {
+            id: 8,
+            name: 'Вот тоже проектикус',
+            description: '<p>ddfgdfgsfdg<p>',
+            specsNeeded: ['Python'],
+            activityMap: [
+                0.2, 0.1, 0.6, 0.3, 0.4, 0, 0,
+                0, 0.1, 0, 0.1, 0.6, 0.3, 0,
+                0.4, 0, 0.1, 0, 0.2, 0.6, 0,
+                0.3, 0, 0.4, 0.1, 0, 0.2, 0.1,
+            ],
+            linkGL: 'https://gitlab.com/blablabla',
+            linkTG: 'http://t.me/dfsdfsdf',
+            linksEtc: ['https://vk.com/multiprogramm'],
+            members: 1673,
+            requests: 925,
+            isArchived: true,
+            isForDiploma: false,
+            isPendingReq: false,
+        },
+        {
+            id: 9,
+            name: 'ялялялялялялялялялялялялялялляляляляляляляляляля',
+            description: 'euyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhg',
+            specsNeeded: ['Laravel', 'Zig', 'Rust', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Django', 'Linux'],
+            activityMap: [
+                0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0, 0, 0,
+            ],
+            linkGL: 'https://gitlab.com/blablabla',
+            linkTG: 'http://t.me/dfsdfsdf',
+            linksEtc: ['google.com', 'yandex.ru', 'yahoo.com'],
+            members: 7,
+            isArchived: true,
+            isForDiploma: false,
+            isPendingReq: false,
+        },
+        {
+            id: 10,
+            name: 'saddfdsggdfgfds',
+            description: '<p>ddfgdfgsfdg<p>',
+            specsNeeded: ['TypeScript', 'Java', 'Kotlin', 'Linux', 'Ruby'],
+            activityMap: [
+                0.7, 0.9, 0.3, 0.4, 0, 0, 0,
+                0.8, 0.6, 0.1, 0.5, 0.2, 0.1, 0,
+                0.3, 0.7, 0.9, 0.3, 0.6, 0, 0,
+                0.5, 0.2, 0.2, 0.6, 0.1, 0, 0,
+            ],
+            linkGL: '',
+            linkTG: 'https://t.me/dfsdfsdf',
+            linksEtc: [],
+            members: 5,
+            isArchived: false,
+            isForDiploma: false,
+            isPendingReq: true,
+        },
+        {
+            id: 11,
+            name: 'Мой проект один',
+            description: '<p>ddfgdfgsfdg<p>',
+            specsNeeded: ['TypeScript', 'Java', 'Kotlin', 'Linux', 'Ruby'],
+            activityMap: [
+                0.7, 0.9, 0.3, 0.4, 0, 0, 0,
+                0.8, 0.6, 0.1, 0.5, 0.2, 0.1, 0,
+                0.3, 0.7, 0.9, 0.3, 0.6, 0, 0,
+                0.5, 0.2, 0.2, 0.6, 0.1, 0, 0,
+            ],
+            linkGL: '',
+            linkTG: 'https://t.me/dfsdfsdf',
+            linksEtc: [],
+            members: 14,
+            requests: 3,
+            isArchived: false,
+            isForDiploma: true,
+            isPendingReq: false,
+        },
     ]
 }
 
@@ -135,7 +253,7 @@ export function getExploreProjects(): ProjectPublic[] {
         },
         {
             id: 4,
-            name: 'ялялялялялялялялялялялялялялляляляляляляляляля',
+            name: 'ляляляляляляляляляляляляллялялялялялялялялялялялялялялялялялялялялялялляляляляляляляляля',
             description: 'euyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhg',
             specsNeeded: ['Laravel', 'Zig', 'Rust', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Django', 'Linux'],
             activity: 0.41,
@@ -153,6 +271,60 @@ export function getExploreProjects(): ProjectPublic[] {
         },
         {
             id: 6,
+            name: 'Тоже ничего такой проектик',
+            description: 'ddfgdfgsfdg',
+            specsNeeded: ['Python'],
+            activity: 0.78,
+            isForDiploma: true,
+            isPendingReq: false,
+        },
+        {
+            id: 7,
+            name: 'Alpha',
+            description: 'ddfgdfgsfdg',
+            specsNeeded: ['TypeScript', 'Java', 'Kotlin', 'Linux', 'Ruby'],
+            activity: 0.15,
+            isForDiploma: false,
+            isPendingReq: false,
+        },
+        {
+            id: 8,
+            name: 'Beta',
+            description: 'ddfgdfgsfdg',
+            specsNeeded: ['Python'],
+            activity: 0.78,
+            isForDiploma: true,
+            isPendingReq: false,
+        },
+        {
+            id: 9,
+            name: 'Gamma',
+            description: '',
+            specsNeeded: ['Java', 'Machine Learning'],
+            activity: 0.41,
+            isForDiploma: false,
+            isPendingReq: false,
+        },
+        {
+            id: 10,
+            name: 'ляляляляляляляляляляляляллялялялялялялялялялялялялялялялялялялялялялялляляляляляляляляля',
+            description: 'euyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhgeuyeuioeghfuisdhgiusfdhgiudfhg',
+            specsNeeded: ['Laravel', 'Zig', 'Rust', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Django', 'Linux'],
+            activity: 0.41,
+            isForDiploma: false,
+            isPendingReq: false,
+        },
+        {
+            id: 11,
+            name: 'Ещё крутой проект',
+            description: 'ddfgdfgsfdg',
+            specsNeeded: ['TypeScript', 'Java', 'Kotlin', 'Linux', 'Ruby'],
+            activity: 0.15,
+            isForDiploma: false,
+            isPendingReq: false,
+        },
+        {
+            id: 12,
             name: 'Тоже ничего такой проектик',
             description: 'ddfgdfgsfdg',
             specsNeeded: ['Python'],
@@ -197,4 +369,17 @@ export function getSpecOptions(): string[] {
         'Ruby on Rails',
         'PowerShell',
     ]
+}
+
+export function getMyUserData(): UserData {
+    return {
+        id: 0,
+        email: 'superdupermail@g.nsu.ru',
+        name: 'Владимир Чеховский',
+        bio: '<p>hello world!</p>',
+        role: 'admin',
+        specs: [
+            'TypeScript', 'JavaScript', 'HolyC',
+        ],
+    }
 }
