@@ -24,9 +24,13 @@ export const ProjectForm: FC<Props> = ({
         isArchived: false,
         isForDiploma: false,
         specsNeeded: [],
+        linkTG: '',
+        linkGL: '',
+        linksEtc: [],
     })
 
     const [specs, setSpecs] = useState<Record<string, boolean>>({})
+    const [links, setLinks] = useState<string>('')
 
     useEffect(() => {
         if (initialProjectData) {
@@ -47,6 +51,8 @@ export const ProjectForm: FC<Props> = ({
                     onChange={e =>
                         setProjectData({ ...projectData, name: e.target.value })}
                 />
+
+                <span>Описание проекта:</span>
 
                 <TextArea
                     rows={4} size="m"
@@ -87,6 +93,30 @@ export const ProjectForm: FC<Props> = ({
                     )
                 }
 
+                <h3 style={{ textAlign: 'center' }}>Дополнительные настройки</h3>
+
+                <TextField
+                    label="Ссылка на группу Telegram" size="m"
+                    value={projectData.linkTG}
+                    onChange={e =>
+                        setProjectData({ ...projectData, linkTG: e.target.value })}
+                />
+
+                <TextField
+                    label="Ссылка на проект GitLab" size="m"
+                    value={projectData.linkGL}
+                    onChange={e =>
+                        setProjectData({ ...projectData, linkGL: e.target.value })}
+                />
+
+                <span>Другие ссылки (по 1 на строку):</span>
+
+                <TextArea
+                    rows={4} size="m"
+                    value={links}
+                    onChange={e => setLinks(e.target.value)}
+                />
+
                 <Switch
                     label="Подходит для диплома"
                     checked={projectData.isForDiploma}
@@ -113,7 +143,10 @@ export const ProjectForm: FC<Props> = ({
 
                     <Button
                         view="accent" size="m" stretch
-                        onClick={() => onSubmit(projectData)}
+                        onClick={() => onSubmit({
+                            ...projectData,
+                            linksEtc: links.split('\n').filter(l => l.trim().length > 3),
+                        })}
                         disabled={
                             !projectData.name || !projectData.description
                             || Object.keys(specs).filter(v => specs[v]).length < 3

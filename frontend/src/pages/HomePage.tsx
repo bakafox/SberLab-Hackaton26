@@ -13,11 +13,12 @@ type ModalStatus = 'create' | 'edit' | 'none'
 
 const HomePage: FC = () => {
     const navigate = useNavigate()
+    const userdata = getMyUserData()
+
     const [modalStatus, setModalStatus] = useState<ModalStatus>('none')
     const [modalProjectId, setModalProjectId] = useState<number>(0)
 
     const [projects, setProjects] = useState<ProjectFull[]>([])
-    const userdata = getMyUserData()
 
     useEffect(() => {
         setProjects(getHomeProjects())
@@ -131,22 +132,21 @@ const HomePage: FC = () => {
                 hasBody
                 style={{ maxHeight: '100vh', overflow: 'auto' }}
             >
-                {modalStatus === 'create'
-                    ? (
-                            <ProjectForm
-                                submitLabel="Создать!"
-                                onCancel={() => setModalStatus('none')}
-                                onSubmit={newProjectData => handleCreate(newProjectData)}
-                            />
-                        )
-                    : (
-                            <ProjectForm
-                                initialProjectData={initialProjectData}
-                                submitLabel="Сохранить"
-                                onCancel={() => setModalStatus('none')}
-                                onSubmit={newProjectData => handleEdit(newProjectData)}
-                            />
-                        )}
+                {modalStatus === 'create' && (
+                    <ProjectForm
+                        submitLabel="Создать!"
+                        onCancel={() => setModalStatus('none')}
+                        onSubmit={newProjectData => handleCreate(newProjectData)}
+                    />
+                )}
+                {modalStatus === 'edit' && (
+                    <ProjectForm
+                        initialProjectData={initialProjectData}
+                        submitLabel="Сохранить"
+                        onCancel={() => setModalStatus('none')}
+                        onSubmit={newProjectData => handleEdit(newProjectData)}
+                    />
+                )}
             </ModalBase>
         </PopupBaseProvider>
     )

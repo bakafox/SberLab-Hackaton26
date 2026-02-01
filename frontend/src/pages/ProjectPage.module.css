@@ -5,6 +5,7 @@
 
 .title {
     display: flex;
+    justify-content: space-between; align-items: center;
     padding: 20px;
 }
 
@@ -42,5 +43,14 @@
 }
 
 .description {
-    padding: 12px 20px;
+    padding: 20px;
+}
+
+.request-form {
+    min-width: 480px;
+
+    & > div {
+        display: flex; gap: 8px;
+        width: 100%;
+    }
 }
