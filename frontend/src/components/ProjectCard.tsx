@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 import type { ProjectFull } from '@/types/projects'
+
 import { IconEditOutline, IconMailOpenOutline, IconPeopleGroupBigOutline } from '@salutejs/plasma-icons'
 import { Card, CardContent, Divider, IconButton } from '@salutejs/plasma-web'
 import { stringToRGBA } from '@/utils'
@@ -23,14 +24,14 @@ const ProjectCard: FC<Props> = ({
         <Card
             tabIndex={0} orientation="vertical"
             className={styles['card-outer']}
+            onClick={onSelect}
         >
             <CardContent
                 orientation="vertical"
                 className={styles['card-start']}
                 style={{ background: `linear-gradient(
-                    ${stringToRGBA(projectData.name, 0.35)}, ${stringToRGBA(projectData.name, 0.5)}
+                    ${stringToRGBA(projectData.name, 0.3)}, ${stringToRGBA(projectData.name, 0.45)}
                 )` }}
-                onClick={onSelect}
             >
                 <header>
                     <h2>

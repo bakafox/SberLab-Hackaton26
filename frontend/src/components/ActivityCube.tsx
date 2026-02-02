@@ -1,4 +1,5 @@
 import type { FC } from 'react'
+
 import { Tooltip } from '@salutejs/plasma-web'
 
 interface ActivityCubeProps {
@@ -42,7 +43,7 @@ const ActivityCube: FC<ActivityCubeProps> = ({
     const cubeSize = (size === 'l') ? 48 : 36
     const backgroundColor = interpolateColor(value)
 
-    const tooltipText = `${date.toLocaleDateString()} — ${value.toFixed(2)} активности`
+    const tooltipText = `${date.toLocaleDateString()} — ${value.toFixed(4)} активности`
 
     const cube = (
         <div

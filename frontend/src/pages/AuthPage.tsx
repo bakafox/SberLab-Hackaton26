@@ -1,8 +1,8 @@
 import type { FC } from 'react'
+
 import { Card, CardContent, TabItem, Tabs } from '@salutejs/plasma-web'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
 import LoginForm from '@/forms/LoginForm'
 import RegisterForm from '@/forms/RegisterForm'
 import styles from './AuthPage.module.css'

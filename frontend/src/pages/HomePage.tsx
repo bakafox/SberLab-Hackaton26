@@ -1,8 +1,9 @@
 import type { FC } from 'react'
 import type { ProjectEditable, ProjectFull } from '@/types/projects'
+
 import { IconPlusCircle } from '@salutejs/plasma-icons'
 import { Card, CardContent, ModalBase, PopupBaseProvider } from '@salutejs/plasma-web'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ProjectCard from '@/components/ProjectCard'
 import ProjectForm from '@/forms/ProjectForm'
@@ -18,11 +19,7 @@ const HomePage: FC = () => {
     const [modalStatus, setModalStatus] = useState<ModalStatus>('none')
     const [modalProjectId, setModalProjectId] = useState<number>(0)
 
-    const [projects, setProjects] = useState<ProjectFull[]>([])
-
-    useEffect(() => {
-        setProjects(getHomeProjects())
-    }, [])
+    const [projects, setProjects] = useState<ProjectFull[]>(() => getHomeProjects())
 
     const handleEditOpen = useCallback((id: number) => {
         setModalProjectId(id)

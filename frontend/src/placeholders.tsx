@@ -3,12 +3,16 @@
 import type { AnyProject, ProjectFull, ProjectPublic } from './types/projects'
 import type { UserData } from './types/users'
 
+// ВСЕ ФУКНЦИИ НИЖЕ ИМИМТИРУЮТ ОБРАЩЕНИЯ К API БЭКЕНДА, С КОТОРЫМ
+// МЫ НЕ УСПЕЛИ ВЫПОЛНИТЬ СВЯЗЫВАНИЕ (К ТОМУ ЖЕ, МНОГИЕ ИЗ НИХ ЕЩЁ
+// ПРОСТО НЕ РЕАЛИЗОВАНЫ НА СТОРОНЕ САМОГО БЭКЕНДА)!!!
+
 export function getMyUserData(): UserData {
     return {
         id: 0,
         email: 'superdupermail@g.nsu.ru',
         name: 'Владимир Чеховский',
-        bio: '<p>hello world!</p>',
+        bio: '<h1 color="green">Hello World!</h1> <p>Это пример биографии студента, поддерживается ввод HTML.</p>',
         role: 'admin', // <-- Измени на student, чтобы лишиться всех прав! ^_^
         specs: [
             'TypeScript', 'JavaScript', 'Machine Learning',
@@ -19,9 +23,26 @@ export function getMyUserData(): UserData {
 // Далее максимально абстрактно реализован список типа проектов, суть в том,
 // что по факту это всё одни и те же проекты, но пользоателю-участнику проекта
 // информации видно немного больше, чем просто случайному пользователю.
-// P.s. Честным образом все примеры ниже нагенерены на локальной LLM-ке :3
+
 interface ProjectForPlaceholder extends ProjectFull {
     isMember: boolean,
+}
+
+function genActivityMap(n: number, a: number, r: number): number[] {
+    const result: number[] = []
+
+    for (let i = 0; i < n; i++) {
+        const dayInPeriod = i % 7
+        const t = (dayInPeriod < 2 ? (dayInPeriod + 1.5) : dayInPeriod) / 7
+
+        const base = (dayInPeriod >= 7 - 2) ? 0.04 : Math.sqrt(t)
+        const noise = (Math.random() - 0.5) * r
+
+        const value = Math.max(0, Math.min((base * a + noise), 0.9899))
+        result.push(value)
+    }
+
+    return result
 }
 
 const allTheProjects: ProjectForPlaceholder[] = [
@@ -29,13 +50,8 @@ const allTheProjects: ProjectForPlaceholder[] = [
         id: 1,
         name: 'Платформа учёта студенческих проектов',
         description: '<p>Веб-приложение для управления учебными и внеучебными проектами: команды, роли, дедлайны, активность.</p>',
-        specsNeeded: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
-        activityMap: [
-            0.6, 0.7, 0.8, 0.5, 0.4, 0, 0,
-            0.7, 0.8, 0.6, 0.5, 0.3, 0.2, 0,
-            0.8, 0.9, 0.7, 0.6, 0.4, 0, 0,
-            0.6, 0.5, 0.4, 0.3, 0.2, 0, 0,
-        ],
+        specsNeeded: ['TypeScript', 'React.js', 'Node.js', 'PostgreSQL'],
+        activityMap: genActivityMap(28, 0.7, 0.5),
         linkGL: 'https://gitlab.com/university/projects-platform',
         linkTG: 'https://t.me/projects_platform',
         linksEtc: [],
@@ -51,12 +67,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Telegram-бот для расписаний',
         description: '<p>Бот показывает расписание занятий, аудитории и изменения в реальном времени.</p>',
         specsNeeded: ['Python', 'Telegram API'],
-        activityMap: [
-            0.4, 0.5, 0.6, 0.4, 0.3, 0, 0,
-            0.5, 0.6, 0.5, 0.4, 0.3, 0.1, 0,
-            0.6, 0.6, 0.5, 0.4, 0.2, 0, 0,
-            0.4, 0.3, 0.3, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.5, 0.6),
         linkGL: 'https://gitlab.com/edu/bot-schedule',
         linkTG: 'https://t.me/schedule_helper_bot',
         linksEtc: [],
@@ -71,12 +82,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Система умного общежития',
         description: '<p>IoT-система для мониторинга потребления электроэнергии и температуры в комнатах.</p>',
         specsNeeded: ['C++', 'Linux', 'IoT', 'MQTT'],
-        activityMap: [
-            0.2, 0.3, 0.4, 0.2, 0.1, 0, 0,
-            0.3, 0.4, 0.5, 0.3, 0.2, 0, 0,
-            0.4, 0.5, 0.6, 0.4, 0.2, 0, 0,
-            0.3, 0.3, 0.2, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.3, 0.9),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
@@ -91,13 +97,8 @@ const allTheProjects: ProjectForPlaceholder[] = [
         id: 4,
         name: 'Агрегатор вакансий для студентов',
         description: '<p>Сервис для поиска стажировок и part-time вакансий с фильтрами и рекомендациями.</p>',
-        specsNeeded: ['JavaScript', 'Vue', 'Node.js', 'MongoDB'],
-        activityMap: [
-            0.7, 0.8, 0.6, 0.5, 0.4, 0, 0,
-            0.8, 0.9, 0.7, 0.6, 0.4, 0.3, 0,
-            0.7, 0.8, 0.6, 0.5, 0.3, 0, 0,
-            0.6, 0.5, 0.4, 0.3, 0.2, 0, 0,
-        ],
+        specsNeeded: ['JavaScript', 'Vue.js', 'Node.js', 'MongoDB'],
+        activityMap: genActivityMap(28, 0.7, 1.3),
         linkGL: 'https://gitlab.com/startups/student-jobs',
         linkTG: '',
         linksEtc: ['https://studentjobs.example.com'],
@@ -113,12 +114,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Чат-приложение для учебных групп',
         description: '<p>Минималистичный мессенджер с каналами, файлами и уведомлениями.</p>',
         specsNeeded: ['Kotlin', 'Android', 'Firebase'],
-        activityMap: [
-            0.5, 0.6, 0.7, 0.5, 0.3, 0, 0,
-            0.6, 0.7, 0.6, 0.4, 0.3, 0.1, 0,
-            0.7, 0.6, 0.5, 0.4, 0.2, 0, 0,
-            0.4, 0.3, 0.2, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.4, 1.7),
         linkGL: '',
         linkTG: 'https://t.me/study_chat_app',
         linksEtc: [],
@@ -133,12 +129,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Автоматизация лабораторных работ',
         description: '<p>Система проверки и приёма лабораторных заданий с автотестами.</p>',
         specsNeeded: ['Python', 'Docker', 'Linux'],
-        activityMap: [
-            0.8, 0.9, 0.8, 0.7, 0.5, 0, 0,
-            0.9, 0.9, 0.8, 0.6, 0.4, 0.3, 0,
-            0.8, 0.7, 0.6, 0.5, 0.3, 0, 0,
-            0.6, 0.5, 0.4, 0.3, 0.2, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.8, 0.4),
         linkGL: 'https://gitlab.com/edu/lab-autocheck',
         linkTG: '',
         linksEtc: [],
@@ -153,13 +144,8 @@ const allTheProjects: ProjectForPlaceholder[] = [
         id: 7,
         name: 'Онлайн-доска для командной работы',
         description: '<p>Совместная доска с карточками, комментариями и историей изменений.</p>',
-        specsNeeded: ['TypeScript', 'React', 'WebSocket'],
-        activityMap: [
-            0.3, 0.4, 0.5, 0.4, 0.3, 0, 0,
-            0.4, 0.5, 0.6, 0.4, 0.3, 0.2, 0,
-            0.5, 0.6, 0.5, 0.4, 0.3, 0, 0,
-            0.4, 0.3, 0.3, 0.2, 0.1, 0, 0,
-        ],
+        specsNeeded: ['TypeScript', 'React.js', 'WebSocket'],
+        activityMap: genActivityMap(28, 0.7, 0.7),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
@@ -174,12 +160,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Учебный компилятор языка',
         description: '<p>Реализация простого компилятора для учебного языка программирования.</p>',
         specsNeeded: ['C', 'LLVM'],
-        activityMap: [
-            0.2, 0.2, 0.3, 0.2, 0.1, 0, 0,
-            0.3, 0.3, 0.4, 0.3, 0.2, 0, 0,
-            0.4, 0.4, 0.5, 0.3, 0.2, 0, 0,
-            0.2, 0.2, 0.2, 0.1, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.3, 1.8),
         linkGL: 'https://gitlab.com/compilers/student-lang',
         linkTG: '',
         linksEtc: [],
@@ -194,12 +175,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Старый портал кафедры',
         description: '<p>Устаревший информационный портал, выведенный из эксплуатации.</p>',
         specsNeeded: ['PHP', 'MySQL'],
-        activityMap: [
-            0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0, 0),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
@@ -214,12 +190,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Мобильное приложение кампуса',
         description: '<p>Карта корпусов, навигация и полезные сервисы для студентов.</p>',
         specsNeeded: ['Flutter', 'Dart'],
-        activityMap: [
-            0.6, 0.7, 0.6, 0.5, 0.4, 0, 0,
-            0.7, 0.8, 0.7, 0.5, 0.4, 0.2, 0,
-            0.6, 0.6, 0.5, 0.4, 0.3, 0, 0,
-            0.5, 0.4, 0.3, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.6, 0.9),
         linkGL: '',
         linkTG: 'https://t.me/campus_app',
         linksEtc: [],
@@ -234,13 +205,8 @@ const allTheProjects: ProjectForPlaceholder[] = [
         id: 11,
         name: 'Сервис анализа посещаемости',
         description: '<p>Веб-сервис для сбора и анализа посещаемости занятий с визуализацией статистики.</p>',
-        specsNeeded: ['TypeScript', 'React', 'Chart.js'],
-        activityMap: [
-            0.5, 0.6, 0.7, 0.6, 0.4, 0, 0,
-            0.6, 0.7, 0.6, 0.5, 0.3, 0.2, 0,
-            0.7, 0.7, 0.6, 0.4, 0.3, 0, 0,
-            0.5, 0.4, 0.3, 0.2, 0.1, 0, 0,
-        ],
+        specsNeeded: ['TypeScript', 'React.js', 'Chart.js'],
+        activityMap: genActivityMap(28, 1.0, 0.6),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
@@ -256,12 +222,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Рекомендательная система курсов',
         description: '<p>ML-модель для рекомендаций учебных курсов на основе интересов студентов.</p>',
         specsNeeded: ['Python', 'Pandas', 'Scikit-learn'],
-        activityMap: [
-            0.3, 0.4, 0.5, 0.4, 0.3, 0, 0,
-            0.4, 0.5, 0.6, 0.4, 0.3, 0.2, 0,
-            0.5, 0.6, 0.5, 0.4, 0.2, 0, 0,
-            0.4, 0.3, 0.2, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.8, 0.8),
         linkGL: 'https://gitlab.com/ml/course-recommender',
         linkTG: '',
         linksEtc: [],
@@ -276,12 +237,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Веб-портфолио выпускника',
         description: '<p>Шаблон персонального портфолио для студентов и выпускников.</p>',
         specsNeeded: ['HTML', 'CSS', 'JavaScript'],
-        activityMap: [
-            0.6, 0.6, 0.5, 0.4, 0.3, 0, 0,
-            0.5, 0.5, 0.4, 0.3, 0.2, 0.1, 0,
-            0.4, 0.4, 0.3, 0.2, 0.1, 0, 0,
-            0.3, 0.2, 0.2, 0.1, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.3, 1.3),
         linkGL: '',
         linkTG: '',
         linksEtc: ['https://portfolio.example.com'],
@@ -296,12 +252,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Система бронирования аудиторий',
         description: '<p>Внутренний сервис для бронирования учебных аудиторий и переговорных.</p>',
         specsNeeded: ['Java', 'Spring', 'PostgreSQL'],
-        activityMap: [
-            0.7, 0.8, 0.7, 0.6, 0.5, 0, 0,
-            0.8, 0.9, 0.8, 0.6, 0.4, 0.3, 0,
-            0.7, 0.7, 0.6, 0.5, 0.3, 0, 0,
-            0.6, 0.5, 0.4, 0.3, 0.2, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.6, 1.8),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
@@ -317,12 +268,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Учебная CRM для кафедры',
         description: '<p>CRM-система для учёта студентов, тем дипломов и научных руководителей.</p>',
         specsNeeded: ['Laravel', 'MySQL', 'Docker'],
-        activityMap: [
-            0.4, 0.5, 0.6, 0.5, 0.4, 0, 0,
-            0.5, 0.6, 0.6, 0.5, 0.3, 0.2, 0,
-            0.6, 0.6, 0.5, 0.4, 0.2, 0, 0,
-            0.4, 0.3, 0.3, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.3, 1.3),
         linkGL: 'https://gitlab.com/internal/edu-crm',
         linkTG: '',
         linksEtc: [],
@@ -337,12 +283,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Игровой движок для курсовой',
         description: '<p>Простой 2D-движок для учебных игровых проектов.</p>',
         specsNeeded: ['C++', 'OpenGL'],
-        activityMap: [
-            0.3, 0.3, 0.4, 0.3, 0.2, 0, 0,
-            0.4, 0.4, 0.5, 0.4, 0.3, 0.1, 0,
-            0.5, 0.5, 0.4, 0.3, 0.2, 0, 0,
-            0.3, 0.2, 0.2, 0.1, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.4, 0.6),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
@@ -357,12 +298,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'API электронного журнала',
         description: '<p>REST API для электронного журнала оценок и посещаемости.</p>',
         specsNeeded: ['Node.js', 'NestJS', 'PostgreSQL'],
-        activityMap: [
-            0.6, 0.7, 0.7, 0.6, 0.5, 0, 0,
-            0.7, 0.8, 0.7, 0.6, 0.4, 0.3, 0,
-            0.6, 0.6, 0.5, 0.4, 0.3, 0, 0,
-            0.5, 0.4, 0.3, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.2, 0.9),
         linkGL: 'https://gitlab.com/edu/e-journal-api',
         linkTG: '',
         linksEtc: [],
@@ -378,17 +314,12 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Парсер учебных планов',
         description: '<p>Утилита для парсинга PDF-файлов учебных планов и преобразования в JSON.</p>',
         specsNeeded: ['Python'],
-        activityMap: [
-            0.2, 0.3, 0.4, 0.3, 0.2, 0, 0,
-            0.3, 0.4, 0.4, 0.3, 0.2, 0, 0,
-            0.4, 0.4, 0.3, 0.2, 0.1, 0, 0,
-            0.2, 0.2, 0.1, 0.1, 0, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.9, 1.6),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
         members: 3,
-        isArchived: false,
+        isArchived: true,
         isForDiploma: false,
         isPendingReq: false,
         isMember: false,
@@ -398,12 +329,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Сайт студенческого клуба',
         description: '<p>Публичный сайт с новостями, мероприятиями и регистрацией участников.</p>',
         specsNeeded: ['Next.js', 'TypeScript'],
-        activityMap: [
-            0.5, 0.6, 0.6, 0.5, 0.4, 0, 0,
-            0.6, 0.7, 0.6, 0.5, 0.3, 0.2, 0,
-            0.6, 0.6, 0.5, 0.4, 0.3, 0, 0,
-            0.4, 0.3, 0.3, 0.2, 0.1, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.9, 0.9),
         linkGL: '',
         linkTG: 'https://t.me/student_club',
         linksEtc: ['https://club.example.com'],
@@ -418,12 +344,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         name: 'Архив выпускных работ',
         description: '<p>Система хранения и поиска выпускных квалификационных работ.</p>',
         specsNeeded: ['Django', 'PostgreSQL'],
-        activityMap: [
-            0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0,
-        ],
+        activityMap: genActivityMap(28, 0.1, 0.1),
         linkGL: '',
         linkTG: '',
         linksEtc: [],
@@ -431,7 +352,7 @@ const allTheProjects: ProjectForPlaceholder[] = [
         isArchived: true,
         isForDiploma: false,
         isPendingReq: false,
-        isMember: false,
+        isMember: true,
     },
 ]
 
@@ -443,7 +364,7 @@ export function getHomeProjects(): ProjectFull[] {
 
 export function getExploreProjects(): ProjectPublic[] {
     return allTheProjects.filter(
-        p => !p.isMember,
+        p => (!p.isMember && !p.isArchived),
     ).map(p => ({
         id: p.id,
         name: p.name,
@@ -487,30 +408,22 @@ export function getSpecOptions(): string[] {
         'C++',
         'C#',
         'C',
-        'Vue',
-        'Angular',
-        'Svelte',
-        'React',
-        'Linux',
-        'Machine Learning',
+        'Node.js',
+        'Vue.js',
+        'Angular.js',
+        'React.js',
         'Virtual Reality',
-        'Torch',
-        'MatLab',
-        'Erland',
-        'Julia',
-        'Laravel',
+        'Machine Learning',
+        'Linux',
         'PHP',
         'Rust',
-        'Zig',
-        'Django',
         'Java',
         'Kotlin',
         'Flutter',
         'Swift',
-        'Unity 3D',
-        'Dart',
-        'Ruby',
-        'Ruby on Rails',
-        'PowerShell',
     ]
+}
+
+export function getTinyMceKey(): string {
+    return import.meta.env.VITE_TINYMCE_KEY ?? ''
 }

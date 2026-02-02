@@ -13,6 +13,6 @@
         min-width: 480px; max-height: 80vh;
         overflow: scroll;
         background-color: #fff;
-        padding: 20px;
+        padding: 8px 32px 32px;
     }
 }

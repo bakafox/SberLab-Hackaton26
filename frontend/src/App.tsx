@@ -1,9 +1,9 @@
 import type { FC } from 'react'
+
 import { plasma_web__light } from '@salutejs/plasma-themes'
 import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { createGlobalStyle } from 'styled-components'
-
 import PanelLayout from './layouts/PanelLayout'
 
 const AuthPage = lazy(() => import('./pages/AuthPage'))

@@ -1,10 +1,12 @@
 import type { FC } from 'react'
 import type { ProjectEditable } from '@/types/projects'
+
 import { Button, Card, CardContent, Note, Switch, TextArea, TextField } from '@salutejs/plasma-web'
 import { Editor } from '@tinymce/tinymce-react'
 import { useEffect, useRef, useState } from 'react'
+import SkillAddChip from '@/components/SkillAddChip'
 import SkillChips from '@/components/SkillChips'
-import { getSpecOptions } from '@/placeholders'
+import { getSpecOptions, getTinyMceKey } from '@/placeholders'
 
 interface Props {
     initialProjectData?: ProjectEditable,
@@ -19,7 +21,7 @@ export const ProjectForm: FC<Props> = ({
     onSubmit,
     onCancel,
 }) => {
-    const editorApiKey = import.meta.env.VITE_TINYMCE_KEY
+    const editorApiKey = getTinyMceKey()
     const editorRef = useRef<any>(null)
 
     const [projectData, setProjectData] = useState<ProjectEditable>({
@@ -33,7 +35,11 @@ export const ProjectForm: FC<Props> = ({
         linksEtc: [],
     })
 
-    const [specs, setSpecs] = useState<Record<string, boolean>>({})
+    const [specs, setSpecs] = useState<Record<string, boolean>>(
+        () => getSpecOptions().reduce((a, v) => (
+            { ...a, [v]: projectData.specsNeeded.includes(v) }
+        ), {}),
+    )
     const [links, setLinks] = useState<string>('')
 
     useEffect(() => {
@@ -42,14 +48,8 @@ export const ProjectForm: FC<Props> = ({
         }
     }, [initialProjectData])
 
-    useEffect(() => {
-        setSpecs(
-            getSpecOptions().reduce((a, v) => ({ ...a, [v]: projectData.specsNeeded.includes(v) }), {}),
-        )
-    }, [])
-
     return (
-        <Card style={{ minWidth: 480 }}>
+        <Card style={{ minWidth: 480, maxWidth: 720 }}>
             <CardContent style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <TextField
                     label="Название проекта" size="m"
@@ -66,18 +66,7 @@ export const ProjectForm: FC<Props> = ({
                     initialValue={projectData.description ?? ''}
                     init={{
                         menubar: false,
-                        plugins: [
-                            'link',
-                            'image',
-                            'preview',
-                            'searchreplace',
-                            'wordcount',
-                            'code',
-                            'media',
-                            'table',
-                            'emoticons',
-                            'lists',
-                        ],
+                        plugins: ['link', 'image', 'preview', 'searchreplace', 'wordcount', 'code', 'media', 'table', 'lists'],
                         toolbar: 'bold italic fontsize fontfamily | alignleft aligncenter alignright alignjustify link image code',
                         content_style: 'body { font-family: Arial, sans-serif; font-size: 14px }',
                         height: 400,
@@ -90,15 +79,25 @@ export const ProjectForm: FC<Props> = ({
                         заинтересованы на текущий момент:
                     </span>
 
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                        {Object.keys(specs).map(v => (
-                            <SkillChips
-                                key={v} label={v} size="l"
-                                selected={specs[v]}
-                                onSelect={() => setSpecs({ ...specs, [v]: !specs[v] })}
-                            />
-                        ))}
-                    </div>
+                    {specs
+                        ? (
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 4px' }}>
+                                    {Object.keys(specs).map(v => (
+                                        <SkillChips
+                                            key={v} label={v} size="l"
+                                            selected={specs[v]}
+                                            onSelect={() => setSpecs({ ...specs, [v]: !specs[v] })}
+                                        />
+                                    ))}
+
+                                    <SkillAddChip
+                                        onAdded={newSpec => setSpecs({ ...specs, [newSpec]: true })}
+                                    />
+                                </div>
+                            )
+                        : (
+                                <h3>Получение популярных навыков, подождите…</h3>
+                            )}
 
                     <small>
                         Это не повлияет на текущих участников с другими навыками.

@@ -1,8 +1,9 @@
 import type { FC } from 'react'
 import type { ProjectPublic } from '@/types/projects'
+
 import { IconSearch } from '@salutejs/plasma-icons'
 import { Checkbox, TextField } from '@salutejs/plasma-web'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ExploreCard from '@/components/ExploreCard'
 import { getExploreProjects, getMyUserData } from '@/placeholders'
@@ -14,12 +15,8 @@ const ExplorePage: FC = () => {
     const [search, setSearch] = useState<string>('')
     const [filterByInterests, setFilterByInterests] = useState<boolean>(false)
 
-    const [projects, setProjects] = useState<ProjectPublic[]>([])
+    const [projects, _setProjects] = useState<ProjectPublic[]>(() => getExploreProjects())
     const userData = getMyUserData()
-
-    useEffect(() => {
-        setProjects(getExploreProjects())
-    }, [])
 
     const filteredProjects = useMemo(() => {
         const q = search.toLowerCase().trim()

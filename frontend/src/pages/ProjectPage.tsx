@@ -1,6 +1,7 @@
 /* eslint-disable no-alert */
 import type { FC } from 'react'
 import type { AnyProject, ProjectEditable } from '@/types/projects'
+
 import { IconDisclosureRightOutline, IconEditOutline, IconHierarchy, IconLink, IconMailOpenOutline, IconPeopleGroupBigOutline, IconTelegramFill } from '@salutejs/plasma-icons'
 import { Button, Divider, ModalBase, PopupBaseProvider } from '@salutejs/plasma-web'
 import { useEffect, useState } from 'react'
@@ -81,12 +82,17 @@ const ProjectPage: FC = () => {
                             <section className={styles.heatmap}>
                                 <h2>Активность команды за 28 дней</h2>
 
+                                <small>
+                                    Информация за сегодняшее число (ячейка справа внизу) может быть
+                                    неполной, поскольку она обновляется в течение дня.
+                                </small>
+
                                 <div className={styles['heatmap-inner']}>
                                     {projectData.activityMap.map(
                                         (a, i) => (
                                             <ActivityCube
                                                 key={`${a}_${i}`}
-                                                offset={projectData.activityMap!.length - i} value={a}
+                                                offset={projectData.activityMap!.length - i - 1} value={a}
                                                 size="l"
                                             />
                                         ),

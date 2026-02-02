@@ -17,12 +17,16 @@
 .heatmap {
     flex: 1;
     margin-bottom: 20px;
+
+    & h2 {
+        margin-bottom: 0;
+    }
 }
 .heatmap-inner {
     width: 380px;
     border: 20px solid white;
     box-shadow: 0 4px 12px #0002;
-    margin-bottom: 12px;
+    margin: 20px 0;
 }
 
 .actions {

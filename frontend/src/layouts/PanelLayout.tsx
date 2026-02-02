@@ -3,7 +3,6 @@ import type { FC } from 'react'
 import { IconChevronCircleLeftOutline, IconFilterFunnelOutline, IconLogout } from '@salutejs/plasma-icons'
 import { Button } from '@salutejs/plasma-web'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-
 import { getMyUserData } from '@/placeholders'
 import styles from './PanelLayout.module.css'
 

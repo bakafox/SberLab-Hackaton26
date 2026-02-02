@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 import type { ProjectPublic } from '@/types/projects'
+
 import { Card, CardContent, Divider } from '@salutejs/plasma-web'
 import { getActivityStatus, stringToRGBA } from '@/utils'
 import styles from './Cards.module.css'
@@ -16,15 +17,14 @@ const ExploreCard: FC<Props> = ({
 }) => {
     return (
         <Card
-            tabIndex={0} orientation="vertical"
-            className={styles['card-outer']}
+            tabIndex={0} orientation="vertical" className={styles['card-outer']}
             onClick={onSelect}
         >
             <CardContent
                 orientation="vertical"
                 className={styles['card-inner']}
                 style={{ background: `linear-gradient(
-                    ${stringToRGBA(projectData.name, 0.45)}, ${stringToRGBA(projectData.name, 0.65)}
+                    ${stringToRGBA(projectData.name, 0.4)}, ${stringToRGBA(projectData.name, 0.6)}
                 )` }}
             >
                 <header>
@@ -41,7 +41,7 @@ const ExploreCard: FC<Props> = ({
 
                 {projectData.isForDiploma && (<b>Дипломная работа</b>)}
 
-                {projectData.isPendingReq && (<b>Ожидание принятия заявки…</b>)}
+                {projectData.isPendingReq && (<b>Ожидание приёма заявки…</b>)}
 
                 <Divider view="dark" />
 
